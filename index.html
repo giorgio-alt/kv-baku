@@ -155,25 +155,17 @@
 
     .brand {
       display: flex;
-      align-items: baseline;
-      gap: 7px;
-      font-size: 34px;
-      font-weight: 900;
-      line-height: 1;
-      white-space: nowrap;
+      align-items: center;
+      min-width: 54px;
     }
 
-    .brand .blue {
-      color: var(--kv-blue);
-    }
-
-    .brand .red,
-    .brand .mark {
-      color: var(--kv-red);
-    }
-
-    .brand .red {
-      text-transform: uppercase;
+    .brand-logo {
+      display: block;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: contain;
+      box-shadow: 0 14px 30px rgba(213, 0, 50, 0.16);
     }
 
     .navlinks,
@@ -922,15 +914,11 @@
     }
 
     .feed-dot {
-      display: grid;
       width: 28px;
       height: 28px;
-      place-items: center;
       border-radius: 50%;
-      background: var(--kv-red);
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 900;
+      object-fit: contain;
+      box-shadow: 0 5px 12px rgba(213, 0, 50, 0.18);
     }
 
     .visual-frame {
@@ -1242,7 +1230,12 @@
       }
 
       .brand {
-        font-size: 28px;
+        min-width: 48px;
+      }
+
+      .brand-logo {
+        width: 46px;
+        height: 46px;
       }
 
       h1 {
@@ -1331,9 +1324,7 @@
   <main class="page" id="dashboard" aria-hidden="true">
     <nav class="topbar">
       <div class="brand" aria-label="Karlovy Vary">
-        <span class="blue">Karlovy</span>
-        <span class="red">VARY</span>
-        <span class="mark">°</span>
+        <img class="brand-logo" src="assets/vary_logo.png" alt="Karlovy Vary VARY logo">
       </div>
       <div class="navlinks" aria-label="Navigace reportu">
         <a href="#overview">Overview</a>
@@ -1460,6 +1451,7 @@
     const REPORT = {
   "password": "deserved26",
   "logo": "assets/deserved_logo_transparent.png",
+  "brandLogo": "assets/vary_logo.png",
   "header": {
     "title": "Karlovy Vary × Baku Campaign Report",
     "subtitle": "Vyhodnocení META kampaně pro incoming publikum z Ázerbájdžánu",
@@ -2104,7 +2096,7 @@
         const flag = REPORT.views[item.audience] ? REPORT.views[item.audience].flag : "";
         return '<article class="glass visual-card reveal" tabindex="0" role="button" data-open="' + item.id + '">' +
           '<div class="mock">' +
-            '<div class="mock-head"><span class="feed-brand"><span class="feed-dot">VARY°</span>Karlovy Vary</span><span>' + flag + ' ' + item.audienceName + '</span></div>' +
+            '<div class="mock-head"><span class="feed-brand"><img class="feed-dot" src="' + REPORT.brandLogo + '" alt="">Karlovy Vary</span><span>' + flag + ' ' + item.audienceName + '</span></div>' +
             '<div class="visual-frame"><img src="' + item.src + '" alt="' + item.name + '" loading="' + (index < 4 ? "eager" : "lazy") + '"></div>' +
           '</div>' +
           '<div class="visual-meta"><span class="tag">' + flag + ' ' + item.motif + '</span><span class="tag">' + item.clicks.toLocaleString("cs-CZ") + " kliků" + '</span></div>' +
